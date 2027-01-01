@@ -55646,7 +55646,7 @@ q=q.campusPush.ios()&&!q.campusPush.installed()
 if(q)B.c.O(r,A.b([B.hc,B.an6],n))
 if(s.gck().fb($.k1(),t.nO).gjZ())B.c.O(r,A.b([B.j8,A.hK(B.amE,new A.aPE(a),p)],n))
 r.push(B.f_)
-r.push(A.ag("15\u6b73\u4ee5\u4e0a\u306e\u3001\u9ad8\u6821\u751f\u3068\u5927\u5b66\u751f\u306e\u305f\u3081\u306e\u30a2\u30d7\u30ea\u3067\u3059\u3002",p,p,p,A.J(a).ok.Q,B.c0,p))
+r.push(A.ag("15\u6b73\u4ee5\u4e0a\u306e\u3001\u9ad8\u6821\u751f\u3068\u5927\u5b66\u751f\u306e\u305f\u3081\u306e\u30a2\u30d7\u30ea\u3067\u3059\u3002\u500b\u4eba\u304c\u904b\u55b6\u3057\u3066\u3044\u3066\u3001\u5404\u5b66\u6821\u306e\u516c\u5f0f\u30b5\u30fc\u30d3\u30b9\u3067\u306f\u3042\u308a\u307e\u305b\u3093\u3002",p,p,p,A.J(a).ok.Q,B.c0,p))
 return A.aEp(new A.e3(new A.ac(0,1/0,b.d-48,1/0),A.c8(A.b([B.O2,new A.aL(B.TH,o,p),A.c8(r,B.c8,p,B.w,B.z)],n),B.c8,p,B.iA,B.z),p),B.Ud)},
 $S:446}
 A.aPD.prototype={
