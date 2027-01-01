@@ -26,6 +26,18 @@
     ticket() { const t = ticket; ticket = null; return t; },
     remembered: (k) => sessionStorage.getItem(k),
     remember(k, v) { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); },
+    // 写真を、画面に出る4:5の範囲だけにして小さくする。枠の外に写ったものは送らない
+    async shrink(bytes) {
+      const image = await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' }));
+      const w = Math.min(image.width, image.height * 4 / 5), h = w * 5 / 4, c = document.createElement('canvas');
+      c.width = Math.round(Math.min(w, 1080)); c.height = Math.round(c.width * 5 / 4);
+      const g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(image, (image.width - w) / 2, (image.height - h) / 2, w, h, 0, 0, c.width, c.height);
+      image.close();
+      const small = await new Promise((done) => c.toBlob(done, 'image/jpeg', 0.75));
+      return new Uint8Array(await small.arrayBuffer());
+    },
     async state() {
       if (ios() && !installed()) return 'needsInstall';
       if (!ok()) return 'unsupported';
