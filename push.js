@@ -15,9 +15,17 @@
       static isTypeSupported(t) { return !/webm/i.test(t) && R.isTypeSupported(t); }
     };
   }
+  // 運営画面に渡された番号は、読んだらすぐにアドレスから消す
+  let ticket = /^#n=(\d{6})$/.exec(location.hash)?.[1] ?? null;
+  if (ticket) history.replaceState(null, '', location.pathname);
   window.campusPush = {
     installed,
+    ios,
     canRecord: () => !!kind(),
+    open(url) { location.href = new URL(url, document.baseURI).href; },
+    ticket() { const t = ticket; ticket = null; return t; },
+    remembered: (k) => sessionStorage.getItem(k),
+    remember(k, v) { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); },
     async state() {
       if (ios() && !installed()) return 'needsInstall';
       if (!ok()) return 'unsupported';
