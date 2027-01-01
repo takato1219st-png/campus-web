@@ -28,6 +28,5 @@
       await s?.unsubscribe();
       return s?.endpoint ?? null;
     },
-    forget(name) { localStorage.removeItem(name); location.reload(); },
   };
 }
