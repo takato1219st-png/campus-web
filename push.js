@@ -5,8 +5,19 @@
   const ios = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const current = async () => (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription()) ?? null;
   const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  // 動画は、どのスマホでも見られるMP4だけで撮る。撮影部品がWebMを選ぶのを防ぐ
+  const R = window.MediaRecorder;
+  const kinds = ['video/mp4;codecs="avc1.42E01F,mp4a.40.2"', 'video/mp4;codecs="avc1.42E01F,opus"', 'video/mp4'];
+  const kind = () => R && kinds.find((t) => R.isTypeSupported(t));
+  if (R) {
+    window.MediaRecorder = class extends R {
+      constructor(stream, options) { super(stream, { ...options, audioBitsPerSecond: options?.audioBitsPerSecond, videoBitsPerSecond: options?.videoBitsPerSecond, mimeType: kind() ?? options?.mimeType }); }
+      static isTypeSupported(t) { return !/webm/i.test(t) && R.isTypeSupported(t); }
+    };
+  }
   window.campusPush = {
     installed,
+    canRecord: () => !!kind(),
     async state() {
       if (ios() && !installed()) return 'needsInstall';
       if (!ok()) return 'unsupported';
