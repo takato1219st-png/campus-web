@@ -3,7 +3,9 @@
   const ok = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const ios = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  const current = async () => (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription()) ?? null;
+  // 1つ上の置き場所に練習用があっても、その登録を自分のものと間違えない
+  const mine = async () => { const r = await navigator.serviceWorker.getRegistration(); return r?.scope === new URL('.', document.baseURI).href ? r : null; };
+  const current = async () => (await (await mine())?.pushManager.getSubscription()) ?? null;
   const b64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   // 動画は、どのスマホでも見られるMP4だけで撮る。撮影部品がWebMを選ぶのを防ぐ
   const R = window.MediaRecorder;
